@@ -1,0 +1,7 @@
+{
+  "appId": "com.usacomment.opscryptxrp",
+  "appName": "OpS Crypt XRP",
+  "webDir": "app",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": true }
+}

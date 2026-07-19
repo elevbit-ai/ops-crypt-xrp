@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <meta name="description" content="OpS Crypt XRP by Joaquim Pedro de Morais Filho · USAcomment.com" />
+  <title>OpS Crypt XRP · Joaquim Pedro de Morais Filho</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="view-lock" class="view active">
+      <div class="lock">
+        <div class="logo">XRP</div>
+        <h1>OpS Crypt <span>XRP</span></h1>
+        <p class="sub">XRP Ledger · Send &amp; Receive</p>
+        <div class="dev-badge">Developer: Joaquim Pedro de Morais Filho · USAcomment.com</div>
+        <div id="step-pin" class="step">
+          <p class="hint" id="lock-hint">Create a 6-digit PIN (encrypts your seed on this device).</p>
+          <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 6 digits" />
+          <input id="pin2" type="password" inputmode="numeric" maxlength="6" placeholder="Confirm PIN" />
+          <button class="btn primary" id="btn-pin-next">Continue</button>
+        </div>
+        <div id="step-create" class="step hidden">
+          <p class="hint">How do you want to start?</p>
+          <button class="btn primary" id="btn-new">✦ Create real XRP wallet (12 words)</button>
+          <button class="btn ghost" id="btn-import-seed">Import BIP39 mnemonic</button>
+          <button class="btn ghost" id="btn-import-seed-fam">Import XRPL family seed (s…)</button>
+          <button class="btn ghost" id="btn-upload">⬆ Upload backup .opsjson</button>
+          <input type="file" id="file-backup" accept=".opsjson,.json" class="hidden" />
+        </div>
+        <div id="step-seed-show" class="step hidden">
+          <p class="warn">Write these 12 words offline. Anyone with them controls your XRP. Developer cannot recover lost seeds.</p>
+          <div id="seed-grid" class="seed-grid"></div>
+          <label class="check"><input type="checkbox" id="seed-confirm" /> I saved the phrase securely</label>
+          <button class="btn primary" id="btn-seed-done" disabled>Enter wallet</button>
+        </div>
+        <div id="step-import" class="step hidden">
+          <p class="hint" id="import-hint">Paste BIP39 mnemonic (12/24 words)</p>
+          <textarea id="import-text" rows="4" placeholder="word1 word2 …"></textarea>
+          <input id="import-pass" type="password" placeholder="Optional passphrase" />
+          <button class="btn primary" id="btn-import-go">Import</button>
+          <button class="btn ghost" id="btn-import-cancel">Back</button>
+        </div>
+        <p class="creator">
+          <strong>Developer / Desenvolvedor</strong><br/>
+          Joaquim Pedro de Morais Filho<br/>
+          <a href="https://usacomment.com" target="_blank" rel="noopener">USAcomment.com</a><br/>
+          <a href="mailto:zicutake@mail.ru">zicutake@mail.ru</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="view-home" class="view">
+      <header class="top">
+        <div>
+          <div class="brand">OpS Crypt <span>XRP</span></div>
+          <div class="net" id="api-source">XRPL Mainnet</div>
+        </div>
+        <button class="icon" id="btn-settings">⚙</button>
+      </header>
+      <div class="balance-card">
+        <div class="lbl">XRP Balance</div>
+        <div class="bal" id="bal">— <small>XRP</small></div>
+        <div class="fiat" id="fiat">≈ — USD</div>
+        <div class="addr-box">
+          <code id="addr">…</code>
+          <button class="chip" id="copy-addr">Copy</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="act" data-go="receive"><span>↓</span>Receive</button>
+        <button class="act" data-go="send"><span>↑</span>Send</button>
+        <button class="act" data-go="history"><span>☰</span>History</button>
+        <button class="act" data-go="backup"><span>☁</span>Backup</button>
+      </div>
+      <div class="panel">
+        <div class="ph">Developer</div>
+        <p class="muted small">
+          <strong style="color:#fff">Joaquim Pedro de Morais Filho</strong> ·
+          <a href="https://usacomment.com" target="_blank" rel="noopener">USAcomment.com</a> ·
+          <a href="mailto:zicutake@mail.ru">zicutake@mail.ru</a>
+        </p>
+        <p class="muted small" style="margin-top:.4rem">
+          MetaMask does <strong style="color:#ff8a96">not</strong> support native XRP. Trust Wallet can import BIP39 for XRP.
+          New XRPL accounts need a minimum reserve to activate.
+        </p>
+      </div>
+      <button class="btn ghost full" id="btn-refresh">Refresh balance</button>
+      <footer class="foot">
+        OpS Crypt XRP v1.0 · Developed by Joaquim Pedro de Morais Filho<br/>
+        USAcomment.com · zicutake@mail.ru
+      </footer>
+    </section>
+
+    <section id="view-receive" class="view">
+      <header class="top">
+        <button class="icon back" data-go="home">←</button>
+        <div class="brand">Receive XRP</div>
+        <span></span>
+      </header>
+      <div class="center">
+        <div id="qr" class="qr"></div>
+        <code id="recv-addr" class="full-addr"></code>
+        <p class="hint">Send <strong>only XRP</strong> on XRPL mainnet to this address.</p>
+        <button class="btn primary full" id="recv-copy">Copy address</button>
+      </div>
+    </section>
+
+    <section id="view-send" class="view">
+      <header class="top">
+        <button class="icon back" data-go="home">←</button>
+        <div class="brand">Send XRP</div>
+        <span></span>
+      </header>
+      <div class="form">
+        <label>Destination (r…)</label>
+        <input id="send-to" spellcheck="false" placeholder="rXXXXXXXX…" />
+        <label>Amount (XRP)</label>
+        <input id="send-amt" type="number" step="0.000001" min="0" placeholder="0.00" />
+        <label>Destination Tag (optional, for exchanges)</label>
+        <input id="send-tag" type="number" min="0" placeholder="e.g. 12345" />
+        <p class="hint warn">Signed locally. Broadcast via public XRPL WebSocket servers.</p>
+        <button class="btn primary full" id="btn-send">Sign &amp; submit</button>
+        <pre id="send-log" class="log"></pre>
+      </div>
+    </section>
+
+    <section id="view-history" class="view">
+      <header class="top">
+        <button class="icon back" data-go="home">←</button>
+        <div class="brand">History</div>
+        <span></span>
+      </header>
+      <div id="tx-list" class="tx-list"></div>
+    </section>
+
+    <section id="view-backup" class="view">
+      <header class="top">
+        <button class="icon back" data-go="home">←</button>
+        <div class="brand">Backup &amp; security</div>
+        <span></span>
+      </header>
+      <div class="form">
+        <p class="hint">Download encrypted backup or export seed. Developed by Joaquim Pedro de Morais Filho · USAcomment.com</p>
+        <button class="btn primary full" id="btn-download-backup">⬇ Download backup .opsjson</button>
+        <button class="btn ghost full" id="btn-show-seed">Show BIP39 mnemonic</button>
+        <button class="btn ghost full" id="btn-show-seed-fam">Show family seed (if any)</button>
+        <button class="btn danger full" id="btn-wipe">Wipe wallet on this device</button>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <header class="top">
+        <button class="icon back" data-go="home">←</button>
+        <div class="brand">Settings / About</div>
+        <span></span>
+      </header>
+      <div class="form">
+        <h3>Developer / Desenvolvedor</h3>
+        <p class="muted">
+          <strong style="color:#fff">Joaquim Pedro de Morais Filho</strong><br/>
+          Product: OpS Crypt XRP<br/>
+          Website: <a href="https://usacomment.com" target="_blank" rel="noopener">USAcomment.com</a><br/>
+          Email: <a href="mailto:zicutake@mail.ru">zicutake@mail.ru</a><br/>
+          Network: XRP Ledger Mainnet · BIP39 path m/44'/144'/0'/0/0
+        </p>
+        <h3>Security</h3>
+        <p class="muted small">AES-256-GCM + PBKDF2 PIN vault. Keys never uploaded. Public XRPL APIs only.</p>
+      </div>
+    </section>
+  </div>
+  <div id="toast"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "OpS Crypt XRP",
+  "short_name": "OpS XRP",
+  "description": "XRP wallet by Joaquim Pedro de Morais Filho · USAcomment.com",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05080f",
+  "theme_color": "#00aae4",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
